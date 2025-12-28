@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Daily Probe Cards</title>
+
+<style>
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #b33a2c;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* KART KONTEYNER */
+.card-container {
+  perspective: 1200px;
+}
+
+/* KART */
+.card {
+  width: 320px;
+  height: 460px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s;
+  cursor: pointer;
+}
+
+.card.flipped {
+  transform: rotateY(180deg);
+}
+
+/* ORTAK YÜZ */
+.card-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  backface-visibility: hidden;
+  background: #f7f5f1;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+  padding: 20px;
+}
+
+/* ÖN YÜZ */
+.card-front {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.card-front h1 {
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+/* ARKA YÜZ */
+.card-back {
+  transform: rotateY(180deg);
+  overflow-y: auto;
+}
+
+.card-back h2 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.card-back p {
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+textarea {
+  width: 100%;
+  height: 90px;
+  border-radius: 12px;
+  border: 1px solid #ccc;
+  padding: 10px;
+  resize: none;
+}
+
+canvas {
+  width: 100%;
+  height: 160px;
+  border: 1px dashed #aaa;
+  border-radius: 12px;
+  margin-top: 10px;
+}
+
+input[type="file"] {
+  margin-top: 10px;
+}
+
+/* KÜÇÜK İPUCU */
+.hint {
+  font-size: 12px;
+  color: #777;
+  margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card-container">
+  <div class="card" onclick="flipCard(this)">
+    
+    <!-- ÖN -->
+    <div class="card-face card-front">
+      <h1>BİRİNCİ GÜN</h1>
+      <div class="hint">Kartı çevir</div>
+    </div>
+
+    <!-- ARKA -->
+    <div class="card-face card-back">
+      <h2>Günün Sorusu</h2>
+      <p>
+        Kış günlerinde evde günün bittiğini hissettiğin an ne zamandır?
+      </p>
+
+      <p><strong>Görev:</strong> Bu anı 3–5 cümleyle yaz.</p>
+
+      <textarea placeholder="Buraya yaz..."></textarea>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function flipCard(card) {
+  card.classList.toggle("flipped");
+}
+</script>
+
+</body>
+</html>
